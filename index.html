@@ -1,1 +1,1378 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>ARENERA | Dashboard Operativo Toma Vieja (Km 608 MD)</title>
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-2: #1e293b;
+      --surface-3: #273549;
+      --border: #334155;
+      --text: #f8fafc;
+      --text-muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
 
+      --green: #10b981;
+      --green-bg: rgba(16, 185, 129, 0.14);
+      --green-border: rgba(16, 185, 129, 0.35);
+
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --amber-border: rgba(245, 158, 11, 0.35);
+
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --red-border: rgba(239, 68, 68, 0.35);
+
+      --radius: 14px;
+      --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 48px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 24px 28px;
+      }
+    }
+
+    /* Header */
+    .topbar {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    @media (min-width: 900px) {
+      .topbar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    h1 {
+      font-size: clamp(1.25rem, 3.2vw, 1.7rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .subtitle {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .meta-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      color: #cbd5e1;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* Filter Bar */
+    .controls-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    @media (min-width: 768px) {
+      .controls-bar {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .tab-group {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .tab-group::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+      min-height: 40px;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .action-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-secondary {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 40px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-3);
+    }
+
+    /* Traffic Light Summary Banner */
+    .semaforo-summary {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .sem-pill-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .sem-pill-card.green { border-color: var(--green-border); background: linear-gradient(180deg, var(--green-bg), var(--surface)); }
+    .sem-pill-card.amber { border-color: var(--amber-border); background: linear-gradient(180deg, var(--amber-bg), var(--surface)); }
+    .sem-pill-card.red   { border-color: var(--red-border);   background: linear-gradient(180deg, var(--red-bg), var(--surface)); }
+
+    .sem-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .sem-dot.green { background: var(--green); box-shadow: 0 0 10px var(--green); }
+    .sem-dot.amber { background: var(--amber); box-shadow: 0 0 10px var(--amber); }
+    .sem-dot.red   { background: var(--red);   box-shadow: 0 0 10px var(--red); }
+
+    .sem-label {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .sem-count {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    @media (min-width: 600px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .kpi-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .kpi-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+    }
+    .kpi-card.green::before { background: var(--green); }
+    .kpi-card.amber::before { background: var(--amber); }
+    .kpi-card.red::before   { background: var(--red); }
+
+    .kpi-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .kpi-title {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #e2e8f0;
+    }
+
+    .badge {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .badge.green { background: var(--green-bg); color: #34d399; border: 1px solid var(--green-border); }
+    .badge.amber { background: var(--amber-bg); color: #fbbf24; border: 1px solid var(--amber-border); }
+    .badge.red   { background: var(--red-bg);   color: #f87171; border: 1px solid var(--red-border); }
+
+    .kpi-value-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .kpi-value {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+
+    .kpi-target {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+    .progress-fill.green { background: var(--green); }
+    .progress-fill.amber { background: var(--amber); }
+    .progress-fill.red   { background: var(--red); }
+
+    .kpi-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Two-column Section: Cycle Profile & Simulator */
+    .split-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    @media (min-width: 960px) {
+      .split-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+      }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .panel-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+
+    .panel-desc {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    /* Horizontal Stacked Cycle Bars */
+    .cycle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cycle-item {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .cycle-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.82rem;
+    }
+
+    .cycle-meta strong {
+      color: #f1f5f9;
+    }
+
+    .cycle-meta span {
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stacked-bar {
+      display: flex;
+      width: 100%;
+      height: 22px;
+      background: var(--surface-2);
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .seg {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #0f172a;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .seg-nav-lastre { background: #38bdf8; }
+    .seg-carga      { background: #10b981; }
+    .seg-nav-carga  { background: #818cf8; }
+    .seg-descarga   { background: #f59e0b; }
+    .seg-demora     { background: #ef4444; color: #fff; }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 14px;
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+    }
+
+    /* Simulator */
+    .sim-switches {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .switch-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 11px 13px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    .switch-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .switch-info strong {
+      font-size: 0.84rem;
+      color: #f8fafc;
+    }
+
+    .switch-info span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .switch-row input[type="checkbox"] {
+      width: 20px;
+      height: 20px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .sim-result {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.12), rgba(56, 189, 248, 0.12));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      border-radius: 12px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .sim-stat-label {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .sim-stat-val {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+
+    /* Table Section */
+    .table-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    @media (min-width: 768px) {
+      .table-controls {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .search-input {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #ffffff;
+      padding: 9px 13px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      width: 100%;
+      max-width: 340px;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .status-filters {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .filter-chip {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      padding: 6px 11px;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      border-color: var(--accent);
+      color: #ffffff;
+      background: var(--accent-soft);
+    }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 820px;
+      font-size: 0.83rem;
+    }
+
+    th {
+      background: var(--surface-2);
+      color: #cbd5e1;
+      font-weight: 700;
+      text-align: left;
+      padding: 11px 13px;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 11px 13px;
+      border-bottom: 1px solid rgba(51, 65, 85, 0.6);
+      color: #e2e8f0;
+      vertical-align: top;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tr:hover td {
+      background: rgba(30, 41, 59, 0.55);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #0f172a;
+      border: 1px solid var(--accent);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      box-shadow: var(--shadow);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 999;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="brand-block">
+        <span class="eyebrow">Control Operativo Fluvial • Extracción &amp; Bombeo</span>
+        <h1>ARENERA — Operación Toma Vieja (Km 608 MD)</h1>
+        <p class="subtitle">Tablero de relevamiento de ciclos, tiempos estándar, combustible y semáforo de metas (Arena Fina)</p>
+      </div>
+      <div class="meta-pills">
+        <span class="pill">Patrón: <strong>Laurent</strong></span>
+        <span class="pill">Período: <strong>08/12 – 13/12/2026</strong></span>
+        <span class="pill">Meta Turno: <strong>7 viajes / 12h</strong></span>
+      </div>
+    </header>
+
+    <!-- Journey Tabs & Actions -->
+    <div class="controls-bar">
+      <div class="tab-group" id="journeyTabs">
+        <button class="tab-btn active" data-journey="all">Consolidado (3 Jornadas)</button>
+        <button class="tab-btn" data-journey="08-12">Martes 08/12 (Línea Base)</button>
+        <button class="tab-btn" data-journey="12-12">Sábado 12/12 (5 Viajes)</button>
+        <button class="tab-btn" data-journey="13-12">Domingo 13/12 (6 Viajes)</button>
+      </div>
+      <div class="action-group">
+        <button class="btn-secondary" id="copySummaryBtn">Copiar Resumen Ejecutivo</button>
+        <button class="btn-secondary" id="exportCsvBtn">Descargar CSV</button>
+      </div>
+    </div>
+
+    <!-- Traffic Light Summary -->
+    <section class="semaforo-summary" id="semaforoSummary">
+      <div class="sem-pill-card green">
+        <div>
+          <div class="sem-label">En Objetivo (Verde)</div>
+          <div class="sem-count" id="countGreen">0</div>
+        </div>
+        <span class="sem-dot green"></span>
+      </div>
+      <div class="sem-pill-card amber">
+        <div>
+          <div class="sem-label">En Seguimiento (Amarillo)</div>
+          <div class="sem-count" id="countAmber">0</div>
+        </div>
+        <span class="sem-dot amber"></span>
+      </div>
+      <div class="sem-pill-card red">
+        <div>
+          <div class="sem-label">Crítico / Desvío (Rojo)</div>
+          <div class="sem-count" id="countRed">0</div>
+        </div>
+        <span class="sem-dot red"></span>
+      </div>
+    </section>
+
+    <!-- KPI Traffic-Light Cards -->
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <!-- Cycle Breakdown & Operational Simulator -->
+    <section class="split-grid">
+      <div class="panel">
+        <h2 class="panel-title">Perfil de Tiempos por Ciclo Operativo (Minutos)</h2>
+        <p class="panel-desc">Comparación entre régimen ideal y jornadas relevadas por Laurent en Km 608 MD.</p>
+        <div class="cycle-list" id="cycleList"></div>
+        <div class="legend">
+          <span class="legend-item"><span class="legend-swatch seg-nav-lastre"></span>Lastre al cargadero (10-15m)</span>
+          <span class="legend-item"><span class="legend-swatch seg-carga"></span>Carga arena fina (35-45m)</span>
+          <span class="legend-item"><span class="legend-swatch seg-nav-carga"></span>Nav. cargado + amarre (20-25m)</span>
+          <span class="legend-item"><span class="legend-swatch seg-descarga"></span>Descarga piletas (30-45m)</span>
+          <span class="legend-item"><span class="legend-swatch seg-demora"></span>Demoras / Traslado base</span>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2 class="panel-title">Simulador de Mejoras en Toma Vieja</h2>
+        <p class="panel-desc">Activá las obras e intervenciones propuestas en los informes para proyectar viajes por turno de 12 h.</p>
+        <div class="sim-switches">
+          <label class="switch-row">
+            <div class="switch-info">
+              <strong>1. Pernocte en Toma Vieja (luz, agua y planchada)</strong>
+              <span>Elimina 1h subida + 40m bajada en lastre desde Base Arenera (+100 min útiles)</span>
+            </div>
+            <input type="checkbox" id="simPernocte" checked />
+          </label>
+          <label class="switch-row">
+            <div class="switch-info">
+              <strong>2. Arranque lunes con arena gruesa en Base Arenera</strong>
+              <span>Gana ~60 min de navegación inicial para sumar 1 viaje extra de fina</span>
+            </div>
+            <input type="checkbox" id="simLunesGruesa" checked />
+          </label>
+          <label class="switch-row">
+            <div class="switch-info">
+              <strong>3. Elevar cañería en pontón + piletas cercanas</strong>
+              <span>Evita zafe de brida/manguerote y reduce descarga a ~32 min promedio</span>
+            </div>
+            <input type="checkbox" id="simPonton" checked />
+          </label>
+        </div>
+        <div class="sim-result">
+          <div>
+            <div class="sim-stat-label">Capacidad Proyectada</div>
+            <div class="sim-stat-val" id="simViajes">7.1 viajes</div>
+          </div>
+          <div>
+            <div class="sim-stat-label">Tiempo Neto Ganado</div>
+            <div class="sim-stat-val" id="simMinutos">+175 min</div>
+          </div>
+          <div>
+            <div class="sim-stat-label">Consumo Estimado / Turno</div>
+            <div class="sim-stat-val" id="simLitros">~415 L</div>
+          </div>
+          <div>
+            <div class="sim-stat-label">Estado Objetivo (7 viajes)</div>
+            <div class="sim-stat-val" id="simEstado" style="color: #34d399;">CUMPLIDO</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Technical Data Log Table -->
+    <section class="panel">
+      <div class="table-controls">
+        <div>
+          <h2 class="panel-title">Cuadro Profesional de Relevamiento Técnico y Novedades</h2>
+          <p class="panel-desc" style="margin-bottom: 0;">Registro estructurado de parámetros operativos, hallazgos de calidad y puntos críticos de infraestructura.</p>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 8px; align-items: flex-start;">
+          <input type="text" id="searchInput" class="search-input" placeholder="Buscar etapa, falla, PNA, pontón, combustible..." />
+          <div class="status-filters" id="statusFilters">
+            <button class="filter-chip active" data-status="all">Todos</button>
+            <button class="filter-chip" data-status="green">Verde</button>
+            <button class="filter-chip" data-status="amber">Amarillo</button>
+            <button class="filter-chip" data-status="red">Rojo</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table id="relevamientoTable">
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Etapa / Sistema</th>
+              <th>Métrica Relevada</th>
+              <th>Parámetro Objetivo</th>
+              <th>Semáforo</th>
+              <th>Observación Técnica y Acción Requerida (Laurent)</th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast">Copiado al portapapeles</div>
+
+  <script>
+    const DATA_BY_JOURNEY = {
+      all: [
+        {
+          title: "Productividad por Turno (12 h)",
+          value: "5.5 – 6 viajes",
+          target: "Meta: 7 viajes / turno",
+          status: "amber",
+          pct: 82,
+          note: "5 viajes el 12/12 (freno PNA) y 6 viajes el 13/12 con mal tiempo; proyección a 7 viajes al estabilizar amarre y pernocte."
+        },
+        {
+          title: "Tiempo de Carga (Arena Fina)",
+          value: "41 min prom.",
+          target: "Régimen: 35 – 45 min",
+          status: "green",
+          pct: 90,
+          note: "Rango normal 35–45 min. Picos de 55–70 min solo por viento fuerte, garreo/movimiento o mordedura de cable en pasteca."
+        },
+        {
+          title: "Tiempo de Descarga en Piletas",
+          value: "37 min prom.",
+          target: "Régimen: 30 – 45 min",
+          status: "green",
+          pct: 88,
+          note: "30–35 min en régimen fluido (pileta cercana o estable); 40–50 min en pileta lejana o tras purga de cañería tapada."
+        },
+        {
+          title: "Navegación Ciclo Corto (Toma Vieja)",
+          value: "35 min / ciclo",
+          target: "Objetivo: 30 – 40 min",
+          status: "green",
+          pct: 92,
+          note: "10–15 min zarpada en lastre + 20–25 min levantar fondeo, navegar cargado y amarre a cabecera en condiciones normales."
+        },
+        {
+          title: "Consumo de Combustible",
+          value: "59 L / viaje",
+          target: "350 L / turno (6 viajes)",
+          status: "green",
+          pct: 86,
+          note: "Consumo estable de 58–60 litros por viaje completo de arena fina (~350 L por jornada de 12 horas)."
+        },
+        {
+          title: "Infraestructura Muelle y Pontón",
+          value: "3 Desvíos Críticos",
+          target: "0 fallas de acople/amarre",
+          status: "red",
+          pct: 35,
+          note: "Cañería baja en pontón (zafe de manguerote), falta planchada pontón-muelle y ausencia de luz/agua para pernocte."
+        }
+      ],
+      "08-12": [
+        {
+          title: "Productividad Martes 08/12",
+          value: "Base 6 viajes",
+          target: "Meta: 7 viajes / turno",
+          status: "amber",
+          pct: 85,
+          note: "Demora inicial de 1 hora (07:00 a 08:00) para tirar cabo a tierra en maniobra de amarre en cabecera."
+        },
+        {
+          title: "Carga (Viajes 1 y 2)",
+          value: "35 y 55 min",
+          target: "Régimen: 35 – 45 min",
+          status: "green",
+          pct: 84,
+          note: "Primer viaje en 35 min; segundo en 55 min sujeto a corriente/posicionamiento y granulometría fina."
+        },
+        {
+          title: "Descarga (Pileta Lejana)",
+          value: "40 y 30 min",
+          target: "Régimen: 35 – 45 min",
+          status: "green",
+          pct: 92,
+          note: "Promedio estimado 35–45 min en pileta intermedia más alejada y 30–40 min en piletas cercanas."
+        },
+        {
+          title: "Traslado desde Base Arenera",
+          value: "1h 40m ida/vuelta",
+          target: "0 min con pernocte",
+          status: "red",
+          pct: 30,
+          note: "1 hora de subida en lastre hasta Km 608 MD + 40 min de bajada en lastre al finalizar jornada."
+        },
+        {
+          title: "Consumo de Combustible",
+          value: "58 – 60 L / viaje",
+          target: "350 L / 12 horas",
+          status: "green",
+          pct: 88,
+          note: "Parámetro base de referencia para arena fina en Toma Vieja."
+        },
+        {
+          title: "Estrategia Lunes (Gruesa + Fina)",
+          value: "+1 viaje potencial",
+          target: "Optimizar arranque semanal",
+          status: "amber",
+          pct: 75,
+          note: "Iniciar lunes con arena gruesa en Base Arenera ahorra ~1 h de subida y habilita 1 viaje extra de fina."
+        }
+      ],
+      "12-12": [
+        {
+          title: "Viajes Completados Sábado 12/12",
+          value: "5 viajes",
+          target: "Meta: 7 viajes / turno",
+          status: "red",
+          pct: 71,
+          note: "Limitado a 5 viajes por incidente mecánico inicial, purga de cañerías y espera de autorización de PNA (natación Km 620–602)."
+        },
+        {
+          title: "Carga 1 (Incidente Pasteca)",
+          value: "70 min (06:00–07:10)",
+          target: "Régimen: 35 – 45 min",
+          status: "red",
+          pct: 50,
+          note: "Se mordió el cable de acero del caño de pesca en la pasteca a mitad de carga; viajes 3 a 5 normalizados en 40 min."
+        },
+        {
+          title: "Descarga 1 y 2 (Cañerías)",
+          value: "50 min / 35 min",
+          target: "Régimen: 30 – 45 min",
+          status: "amber",
+          pct: 76,
+          note: "10 min bombeando agua para destapar cañería; cañería de pileta cercana rota obligó a derivar a pileta lejana."
+        },
+        {
+          title: "Carga 2 con Viento Fuerte",
+          value: "45 min (08:35–09:20)",
+          target: "Régimen: 35 – 45 min",
+          status: "amber",
+          pct: 80,
+          note: "Viento intenso desplazó el barco; carga limpia por 5 min y luego se ensucia obligando a reposicionar."
+        },
+        {
+          title: "Régimen Viajes 3 al 5",
+          value: "40m carga / 40m desc.",
+          target: "Régimen: 35 – 45 min",
+          status: "green",
+          pct: 92,
+          note: "Operación estable una vez resueltas las maniobras de tierra."
+        },
+        {
+          title: "Control Tráfico Fluvial (PNA)",
+          value: "Demora en Viaje 5",
+          target: "Sin restricción de canal",
+          status: "amber",
+          pct: 65,
+          note: "Espera de autorización de Prefectura por evento de natación entre Km 620 y Km 602."
+        }
+      ],
+      "13-12": [
+        {
+          title: "Viajes Completados Domingo 13/12",
+          value: "6 viajes",
+          target: "Meta: 7 viajes / turno",
+          status: "amber",
+          pct: 86,
+          note: "6 viajes logrados pese a lluvia, actividad eléctrica y viento; ligeramente pasados de hora pero con proyección firme a 7."
+        },
+        {
+          title: "Tiempos de Carga (Muestreo)",
+          value: "35 – 45 min (máx 60m)",
+          target: "Régimen: 35 – 45 min",
+          status: "green",
+          pct: 85,
+          note: "1 carga de 60 min por viento y prueba de distintos cargaderos; el resto dentro del rango estándar."
+        },
+        {
+          title: "Tiempos de Descarga",
+          value: "35 min prom. (mín 30m)",
+          target: "Régimen: 30 – 45 min",
+          status: "green",
+          pct: 95,
+          note: "Excelente regularidad en descarga durante toda la jornada dominical."
+        },
+        {
+          title: "Pontón y Brida de Cañería",
+          value: "Zafe en anteúltimo viaje",
+          target: "Acople firme sin tensión",
+          status: "red",
+          pct: 30,
+          note: "Pontón bajo y brida sumergida: al descargarse el barco sube y el manguerote fuerza la brida, pierde arena y zafó sosteniéndolo con pescante."
+        },
+        {
+          title: "Seguridad de Acceso (Planchada)",
+          value: "Sin pasarela segura",
+          target: "Planchada pontón-muelle",
+          status: "red",
+          pct: 35,
+          note: "Riesgo para tripulación al bajar con documentación de despacho, soltar cabos, desconectar luz o bajar herramientas de taller."
+        },
+        {
+          title: "Calidad Granulométrica (6m vs 9m)",
+          value: "Arena bien fina uniforme",
+          target: "Homogeneidad en yacimiento",
+          status: "green",
+          pct: 94,
+          note: "Muestreo en zonas profundas (9 m) y playas (6 m) confirmó la misma calidad de arena bien fina en todo el sector."
+        }
+      ]
+    };
+
+    const CYCLE_PROFILES = [
+      {
+        label: "Objetivo Régimen Ideal (Meta 7 viajes)",
+        total: "100 min / ciclo",
+        segments: [
+          { cls: "seg-nav-lastre", mins: 12, text: "12m" },
+          { cls: "seg-carga", mins: 38, text: "38m" },
+          { cls: "seg-nav-carga", mins: 20, text: "20m" },
+          { cls: "seg-descarga", mins: 30, text: "30m" }
+        ]
+      },
+      {
+        label: "Martes 08/12 — Ciclo Normal + Maniobra Cabecera",
+        total: "110 min + 60m amarre inicial",
+        segments: [
+          { cls: "seg-nav-lastre", mins: 13, text: "13m" },
+          { cls: "seg-carga", mins: 45, text: "45m" },
+          { cls: "seg-nav-carga", mins: 22, text: "22m" },
+          { cls: "seg-descarga", mins: 35, text: "35m" },
+          { cls: "seg-demora", mins: 15, text: "Amarre" }
+        ]
+      },
+      {
+        label: "Sábado 12/12 — Ciclo 1 con Incidente Pasteca y Cañería",
+        total: "155 min (Ciclos 3-5: 115 min)",
+        segments: [
+          { cls: "seg-nav-lastre", mins: 15, text: "15m" },
+          { cls: "seg-carga", mins: 45, text: "45m" },
+          { cls: "seg-demora", mins: 35, text: "Cable+Purga" },
+          { cls: "seg-nav-carga", mins: 20, text: "20m" },
+          { cls: "seg-descarga", mins: 40, text: "40m" }
+        ]
+      },
+      {
+        label: "Domingo 13/12 — Promedio General (6 viajes con viento)",
+        total: "112 min / ciclo",
+        segments: [
+          { cls: "seg-nav-lastre", mins: 13, text: "13m" },
+          { cls: "seg-carga", mins: 41, text: "41m" },
+          { cls: "seg-nav-carga", mins: 23, text: "23m" },
+          { cls: "seg-descarga", mins: 35, text: "35m" }
+        ]
+      }
+    ];
+
+    const LOG_ROWS = [
+      {
+        fecha: "08/12/2026",
+        etapa: "Navegación Base Arenera ↔ Km 608 MD",
+        metrica: "1h 00m subida / 40m bajada (lastre)",
+        objetivo: "0 min diarios (pernocte en sitio)",
+        status: "red",
+        obs: "Se pierden 100 min diarios navegando desde/hacia Base Arenera por falta de luz, agua y planchada para hacer noche en Toma Vieja."
+      },
+      {
+        fecha: "08/12/2026",
+        etapa: "Amarre inicial en cabecera",
+        metrica: "60 min (07:00 a 08:00)",
+        objetivo: "≤ 15 min",
+        status: "amber",
+        obs: "Hubo que tirar un cabo a tierra para maniobra de amarre en el primer arribo, retrasando el inicio de descarga."
+      },
+      {
+        fecha: "08/12/2026",
+        etapa: "Consumo de combustible arena fina",
+        metrica: "58–60 L/viaje (~350 L / 12h)",
+        objetivo: "≤ 60 L/viaje",
+        status: "green",
+        obs: "Rendimiento consistente en jornada de 12 horas operando 6 viajes completos."
+      },
+      {
+        fecha: "08/12/2026",
+        etapa: "Planificación arranque semanal (Lunes)",
+        metrica: "Propuesta: Gruesa en Base + Fina",
+        objetivo: "Maximizar viajes día lunes",
+        status: "amber",
+        obs: "Arrancar el lunes con arena gruesa en Base Arenera ahorra ~1h de subida y permite sumar 1 viaje extra de fina."
+      },
+      {
+        fecha: "12/12/2026",
+        etapa: "Carga 1 — Sistema de izaje / pasteca",
+        metrica: "70 min (06:00 a 07:10)",
+        objetivo: "35 – 45 min",
+        status: "red",
+        obs: "Se mordió el cable de acero del caño de pesca en la pasteca a mitad de carga; requiere revisión preventiva de roldana/guía."
+      },
+      {
+        fecha: "12/12/2026",
+        etapa: "Descarga 1 y 2 — Cañerías de piletas",
+        metrica: "50 min (D1) / 35 min (D2)",
+        objetivo: "30 – 40 min (pileta cercana)",
+        status: "amber",
+        obs: "Cañerías tapadas (+10 min bombeando agua) y cañería de pileta cercana rota (informado por Martín); se derivó a pileta más lejana."
+      },
+      {
+        fecha: "12/12/2026",
+        etapa: "Carga 2 — Operación con viento",
+        metrica: "45 min (08:35 a 09:20)",
+        objetivo: "35 – 45 min sin reposicionar",
+        status: "amber",
+        obs: "El viento desplaza el barco; carga 5 min limpia y luego se ensucia la arena exigiendo corregir posición constantemente."
+      },
+      {
+        fecha: "12/12/2026",
+        etapa: "Viajes 3 al 5 y control PNA",
+        metrica: "40m carga / 40m descarga (5 viajes)",
+        objetivo: "7 viajes / turno",
+        status: "green",
+        obs: "Ritmo estabilizado en viajes 3 a 5; demora puntual en viaje 5 aguardando autorización de PNA por competencia de natación Km 620–602."
+      },
+      {
+        fecha: "13/12/2026",
+        etapa: "Muestreo de yacimiento (6 m vs 9 m)",
+        metrica: "Calidad homogénea (arena bien fina)",
+        objetivo: "Confirmar reserva apta",
+        status: "green",
+        obs: "Pruebas en distintos cargaderos (6 m playa y 9 m profunda) arrojaron exactamente la misma calidad de arena bien fina."
+      },
+      {
+        fecha: "13/12/2026",
+        etapa: "Pontón y brida de descarga",
+        metrica: "Zafe de manguerote en anteúltimo viaje",
+        objetivo: "Brida elevada y acople seguro",
+        status: "red",
+        obs: "Pontón bajo con brida sumergida; al descargarse el barco sube, el manguerote fuerza la brida, pierde arena y zafó pese a sostenerlo con pescante."
+      },
+      {
+        fecha: "13/12/2026",
+        etapa: "Planchada entre pontón y muelle",
+        metrica: "Inexistente (acceso precario)",
+        objetivo: "Pasarela rígida instalada",
+        status: "red",
+        obs: "Necesaria para bajar con documentación de despacho, soltar cabos, desconectar cable de luz y trasladar equipos pesados de taller."
+      },
+      {
+        fecha: "13/12/2026",
+        etapa: "Balance general jornada climática adversa",
+        metrica: "6 viajes (descarga prom. 35m, mín 30m)",
+        objetivo: "7 viajes / turno",
+        status: "green",
+        obs: "Pese a lluvia, actividad eléctrica y viento se completaron 6 viajes; alta viabilidad de alcanzar 7 viajes con ajustes de pontón y pernocte."
+      }
+    ];
+
+    let currentJourney = "all";
+    let currentStatusFilter = "all";
+
+    const statusLabel = {
+      green: "En Objetivo",
+      amber: "Seguimiento",
+      red: "Crítico"
+    };
+
+    function renderKPIs() {
+      const items = DATA_BY_JOURNEY[currentJourney];
+      const grid = document.getElementById("kpiGrid");
+      grid.innerHTML = "";
+
+      let g = 0, a = 0, r = 0;
+
+      items.forEach(item => {
+        if (item.status === "green") g++;
+        if (item.status === "amber") a++;
+        if (item.status === "red") r++;
+
+        const card = document.createElement("article");
+        card.className = `kpi-card ${item.status}`;
+        card.innerHTML = `
+          <div class="kpi-header">
+            <span class="kpi-title">${item.title}</span>
+            <span class="badge ${item.status}">${statusLabel[item.status]}</span>
+          </div>
+          <div class="kpi-value-row">
+            <span class="kpi-value">${item.value}</span>
+            <span class="kpi-target">${item.target}</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill ${item.status}" style="width: ${item.pct}%"></div>
+          </div>
+          <p class="kpi-note">${item.note}</p>
+        `;
+        grid.appendChild(card);
+      });
+
+      document.getElementById("countGreen").textContent = g;
+      document.getElementById("countAmber").textContent = a;
+      document.getElementById("countRed").textContent = r;
+    }
+
+    function renderCycles() {
+      const list = document.getElementById("cycleList");
+      list.innerHTML = "";
+      const maxMins = 160;
+
+      CYCLE_PROFILES.forEach(c => {
+        const div = document.createElement("div");
+        div.className = "cycle-item";
+        const segsHtml = c.segments.map(s => {
+          const widthPct = Math.min(100, (s.mins / maxMins) * 100);
+          return `<div class="seg ${s.cls}" style="width:${widthPct}%" title="${s.text}">${s.text}</div>`;
+        }).join("");
+
+        div.innerHTML = `
+          <div class="cycle-meta">
+            <strong>${c.label}</strong>
+            <span>${c.total}</span>
+          </div>
+          <div class="stacked-bar">${segsHtml}</div>
+        `;
+        list.appendChild(div);
+      });
+    }
+
+    function updateSimulator() {
+      const pernocte = document.getElementById("simPernocte").checked;
+      const lunesGruesa = document.getElementById("simLunesGruesa").checked;
+      const ponton = document.getElementById("simPonton").checked;
+
+      // Base: 5.5 viajes promedio en 720 min operativos (incluyendo traslados actuales)
+      let gainedMins = 0;
+      if (pernocte) gainedMins += 100; // 60m subida + 40m bajada
+      if (lunesGruesa) gainedMins += 45; // prorrateo semanal / impacto día lunes
+      if (ponton) gainedMins += 30; // ~5 min por viaje x 6 viajes
+
+      const baseViajes = 5.5;
+      const extraViajes = gainedMins / 108;
+      const totalViajes = +(baseViajes + extraViajes).toFixed(1);
+      const litros = Math.round(totalViajes * 59);
+
+      document.getElementById("simViajes").textContent = `${totalViajes} viajes`;
+      document.getElementById("simMinutos").textContent = `+${gainedMins} min`;
+      document.getElementById("simLitros").textContent = `~${litros} L`;
+
+      const estadoEl = document.getElementById("simEstado");
+      if (totalViajes >= 7.0) {
+        estadoEl.textContent = "CUMPLIDO (≥ 7)";
+        estadoEl.style.color = "#34d399";
+      } else if (totalViajes >= 6.3) {
+        estadoEl.textContent = "EN CAMINO";
+        estadoEl.style.color = "#fbbf24";
+      } else {
+        estadoEl.textContent = "INSUFICIENTE";
+        estadoEl.style.color = "#f87171";
+      }
+    }
+
+    function renderTable() {
+      const query = document.getElementById("searchInput").value.toLowerCase().trim();
+      const tbody = document.getElementById("tableBody");
+      tbody.innerHTML = "";
+
+      const filtered = LOG_ROWS.filter(row => {
+        const matchesStatus = currentStatusFilter === "all" || row.status === currentStatusFilter;
+        const text = `${row.fecha} ${row.etapa} ${row.metrica} ${row.objetivo} ${row.obs}`.toLowerCase();
+        const matchesQuery = !query || text.includes(query);
+        return matchesStatus && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; color:#94a3b8; padding:20px;">No se encontraron registros con los filtros aplicados.</td></tr>`;
+        return;
+      }
+
+      filtered.forEach(row => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td style="white-space:nowrap; font-weight:600;">${row.fecha}</td>
+          <td style="font-weight:600; color:#f8fafc;">${row.etapa}</td>
+          <td style="white-space:nowrap;">${row.metrica}</td>
+          <td style="white-space:nowrap; color:#94a3b8;">${row.objetivo}</td>
+          <td><span class="badge ${row.status}">${statusLabel[row.status]}</span></td>
+          <td>${row.obs}</td>
+        `;
+        tbody.appendChild(tr);
+      });
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2600);
+    }
+
+    // Event Listeners
+    document.getElementById("journeyTabs").addEventListener("click", e => {
+      if (!e.target.classList.contains("tab-btn")) return;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      e.target.classList.add("active");
+      currentJourney = e.target.dataset.journey;
+      renderKPIs();
+    });
+
+    document.getElementById("statusFilters").addEventListener("click", e => {
+      if (!e.target.classList.contains("filter-chip")) return;
+      document.querySelectorAll(".filter-chip").forEach(b => b.classList.remove("active"));
+      e.target.classList.add("active");
+      currentStatusFilter = e.target.dataset.status;
+      renderTable();
+    });
+
+    document.getElementById("searchInput").addEventListener("input", renderTable);
+
+    ["simPernocte", "simLunesGruesa", "simPonton"].forEach(id => {
+      document.getElementById(id).addEventListener("change", updateSimulator);
+    });
+
+    document.getElementById("copySummaryBtn").addEventListener("click", () => {
+      const summary = [
+        "ARENERA — RESUMEN OPERATIVO TOMA VIEJA (KM 608 MD) | PATRÓN: LAURENT",
+        "• Rendimiento actual: 5 viajes (12/12) y 6 viajes (13/12) | Meta: 7 viajes / 12h.",
+        "• Tiempos régimen arena fina: Carga 35-45m | Nav. cargado+amarre 20-25m | Descarga 30-45m | Zarpada lastre 10-15m.",
+        "• Combustible: 58-60 L/viaje (~350 L/turno 12h).",
+        "• Calidad yacimiento: Arena bien fina homogénea verificada tanto en 6 m (playa) como en 9 m (profundo).",
+        "• Prioridades críticas: (1) Elevar cañería/brida en pontón para evitar zafe de manguerote; (2) Instalar planchada pontón-muelle; (3) Luz/agua para pernocte (+1h40m ganados) y reparar cañería pileta cercana."
+      ].join("\n");
+      navigator.clipboard.writeText(summary).then(() => showToast("Resumen ejecutivo copiado"));
+    });
+
+    document.getElementById("exportCsvBtn").addEventListener("click", () => {
+      const headers = ["Fecha", "Etapa", "Metrica_Relevada", "Objetivo", "Estado", "Observacion"];
+      const csvRows = [headers.join(",")];
+      LOG_ROWS.forEach(r => {
+        const vals = [r.fecha, r.etapa, r.metrica, r.objetivo, statusLabel[r.status], r.obs]
+          .map(v => `"${String(v).replace(/"/g, '""')}"`);
+        csvRows.push(vals.join(","));
+      });
+      const blob = new Blob([csvRows.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "relevamiento_toma_vieja_arenera.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("CSV descargado");
+    });
+
+    // Init
+    renderKPIs();
+    renderCycles();
+    updateSimulator();
+    renderTable();
+  </script>
+</body>
+</html>
