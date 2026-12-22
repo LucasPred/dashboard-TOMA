@@ -1,1 +1,64 @@
+{
+  "fecha": "2026-12-21",
+  "etiqueta_tab": "Lunes 21/12",
+  "patron": "Laurent",
+  "zona": "Toma Vieja (Km 608 MD)",
+  "material": "Arena fina",
+  "viajes_realizados": 5,
+  "meta_viajes": 7,
+  "combustible_litros_viaje": "58-60 L",
+  "combustible_turno_litros": null,
+  "resumen_jornada": "5 viajes. Descargas relevadas: V1 42m, V2 62m, V3 36m (parada 61m por filtración en terraplén), V4 36m, V5 40m. Pileta completa al límite.",
+  "descargas_relevadas": [
+    { "viaje": 1, "entra": "06:55", "bombeo_inicio": "07:04", "desconecto": "07:46", "minutos_bombeo": 42 },
+    { "viaje": 2, "entra": "08:50", "bombeo_inicio": "08:58", "desconecto": "10:00", "minutos_bombeo": 62 },
+    { "viaje": 3, "entra": "11:00", "conecto": "11:08", "bombeo_inicio": "12:09", "desconecto": "12:45", "minutos_bombeo": 36, "parada_min": 61 },
+    { "viaje": 4, "entra": "13:52", "bombeo_inicio": "14:00", "desconecto": "14:36", "minutos_bombeo": 36 },
+    { "viaje": 5, "entra": "15:41", "bombeo_inicio": "15:50", "desconecto": "16:30", "minutos_bombeo": 40 }
+  ],
+  "kpis": [
+    {
+      "title": "Viajes Completados Lunes 21/12",
+      "value": "5 viajes",
+      "target": "Meta: 7 viajes / turno",
+      "status": "amber",
+      "pct": 71,
+      "note": "Afectado por rotación cada 1–2 cargas (palos) y detención de 61 min en el 3.er viaje."
+    },
+    {
+      "title": "Bombeo Promedio Descarga",
+      "value": "43 min prom.",
+      "target": "Régimen: 30 – 45 min",
+      "status": "green",
+      "pct": 85,
+      "note": "V1 42m, V3 36m, V4 36m y V5 40m en régimen; V2 subió a 62m."
+    },
+    {
+      "title": "Terraplén / Capacidad de Pileta",
+      "value": "Filtración + al límite",
+      "target": "Borde libre seguro",
+      "status": "red",
+      "pct": 35,
+      "note": "Filtración de agua bajo el terraplén en V3; pileta colmada al cierre del 5.º viaje."
+    }
+  ],
+  "novedades_tabla": [
+    {
+      "fecha": "21/12/2026",
+      "etapa": "Carga y arrastre",
+      "metrica": "Rotación cada 1–2 cargas",
+      "objetivo": "Carga continua",
+      "status": "amber",
+      "obs": "Arena más limpia en general, pero aparece con palo de forma intermitente."
+    },
+    {
+      "fecha": "21/12/2026",
+      "etapa": "Terraplén de pileta (V3)",
+      "metrica": "Parada 11:08–12:09 (61m)",
+      "objetivo": "Sin filtraciones",
+      "status": "red",
+      "obs": "Filtración bajo terraplén reparada por Martín para continuar; al cerrar V5 pileta al límite."
+    }
+  ]
+}
 
