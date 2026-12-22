@@ -1368,63 +1368,11 @@
       showToast("CSV descargado");
     });
 
-    async function cargarNovedades() {
-  const tabs = document.getElementById("journeyTabs");
-  if (!tabs) return;
-
-  try {
-    const idxRes = await fetch("novedades/index.json?v=" + Date.now());
-    if (!idxRes.ok) return;
-    const idx = await idxRes.json();
-    const lista = Array.isArray(idx.jornadas) ? idx.jornadas : [];
-
-    for (const rawFile of lista) {
-      const file = String(rawFile).trim();
-      if (!file) continue;
-      const key = file.replace(/\.json$/i, "");
-
-      try {
-        const res = await fetch(`novedades/${encodeURIComponent(file)}?v=${Date.now()}`);
-        if (!res.ok) continue;
-        const data = await res.json();
-
-        DATA_BY_JOURNEY[key] = Array.isArray(data.kpis) ? data.kpis : [];
-        if (Array.isArray(data.novedades_tabla)) {
-          LOG_ROWS.push(...data.novedades_tabla);
-        }
-
-        if (!tabs.querySelector(`[data-journey="${key}"]`)) {
-          const btn = document.createElement("button");
-          btn.className = "tab-btn";
-          btn.dataset.journey = key;
-          btn.textContent = `${data.etiqueta_tab || key} (${data.viajes_realizados ?? "-"} Viajes)`;
-          btn.addEventListener("click", () => {
-            tabs.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-            btn.classList.add("active");
-            if (typeof activeJourney !== "undefined") activeJourney = key;
-            renderKPIs();
-            renderTable();
-          });
-          tabs.appendChild(btn);
-        }
-      } catch (fileErr) {
-        console.warn("Error leyendo jornada:", file, fileErr);
-      }
-    }
-
+    // Init
     renderKPIs();
+    renderCycles();
+    updateSimulator();
     renderTable();
-  } catch (err) {
-    console.warn("Error cargando novedades:", err);
-  }
-}
-
-// Init
-renderKPIs();
-renderCycles();
-updateSimulator();
-renderTable();
-cargarNovedades();
-
+  </script>
 </body>
 </html>
