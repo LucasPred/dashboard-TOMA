@@ -1367,6 +1367,43 @@
       URL.revokeObjectURL(url);
       showToast("CSV descargado");
     });
+async function cargarNovedades() {
+  try {
+    const idxRes = await fetch("novedades/index.json");
+    if (!idxRes.ok) return;
+    const idx = await idxRes.json();
+
+    const tabs = document.getElementById("journeyTabs");
+
+    for (const file of idx.jornadas) {
+      const key = file.replace(".json", "");
+      // Evitar duplicar si ya está cargada en DATA_BY_JOURNEY
+      if (DATA_BY_JOURNEY[key] || DATA_BY_JOURNEY[key.slice(8) + "-" + key.slice(5, 7)]) continue;
+
+      const res = await fetch(`novedades/${file}`);
+      if (!res.ok) continue;
+      const data = await res.json();
+
+      DATA_BY_JOURNEY[key] = data.kpis || [];
+      if (Array.isArray(data.novedades_tabla)) {
+        LOG_ROWS.push(...data.novedades_tabla);
+      }
+
+      const btn = document.createElement("button");
+      btn.className = "tab-btn";
+      btn.dataset.journey = key;
+      btn.textContent = `${data.etiqueta_tab || key} (${data.viajes_realizados ?? "-"} Viajes)`;
+      tabs.appendChild(btn);
+    }
+
+    renderKPIs();
+    renderTable();
+  } catch (err) {
+    console.warn("No se pudieron cargar novedades externas:", err);
+  }
+}
+
+cargarNovedades();
 
     // Init
     renderKPIs();
