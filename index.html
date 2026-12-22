@@ -1368,6 +1368,58 @@
       showToast("CSV descargado");
     });
 
+       async function cargarNovedades() {
+      const tabs = document.getElementById("journeyTabs");
+      if (!tabs) return;
+
+      try {
+        const idxRes = await fetch("novedades/index.json?v=" + Date.now());
+        if (!idxRes.ok) return;
+        const idx = await idxRes.json();
+        const lista = Array.isArray(idx.jornadas) ? idx.jornadas : [];
+
+        for (const rawFile of lista) {
+          const file = String(rawFile).trim();
+          if (!file) continue;
+          const key = file.replace(/\.json$/i, "");
+
+          try {
+            const res = await fetch(`novedades/${encodeURIComponent(file)}?v=${Date.now()}`);
+            if (!res.ok) continue;
+            const data = await res.json();
+
+            if (Array.isArray(data.kpis) && data.kpis.length) {
+              DATA_BY_JOURNEY[key] = data.kpis;
+            }
+            if (Array.isArray(data.novedades_tabla)) {
+              data.novedades_tabla.forEach(row => {
+                if (!LOG_ROWS.some(x => x.fecha === row.fecha && x.etapa === row.etapa && x.metrica === row.metrica)) {
+                  LOG_ROWS.push(row);
+                }
+              });
+            }
+
+            if (!["all", "08-12", "12-12", "13-12"].includes(key) && !tabs.querySelector(`[data-journey="${key}"]`)) {
+              const btn = document.createElement("button");
+              btn.className = "tab-btn";
+              btn.dataset.journey = key;
+              btn.textContent = `${data.etiqueta_tab || key} (${data.viajes_realizados ?? "-"} Viajes)`;
+              btn.addEventListener("click", () => {
+                tabs.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+                btn.classList.add("active");
+                currentJourney = key;
+                renderKPIs();
+              });
+              tabs.appendChild(btn);
+            }
+          } catch (_) {}
+        }
+
+        renderKPIs();
+        renderTable();
+      } catch (_) {}
+    }
+
     // Init
     renderKPIs();
     renderCycles();
@@ -1375,5 +1427,8 @@
     renderTable();
     cargarNovedades();
   </script>
+</body>
+</html>
+
 </body>
 </html>
