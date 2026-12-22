@@ -1,0 +1,64 @@
+{
+  "fecha": "2026-12-19",
+  "etiqueta_tab": "Sábado 19/12",
+  "patron": "Laurent",
+  "zona": "Toma Vieja (Km 608 MD)",
+  "material": "Arena fina",
+  "viajes_realizados": 3,
+  "meta_viajes": 7,
+  "combustible_litros_viaje": "58-60 L",
+  "combustible_turno_litros": null,
+  "resumen_jornada": "3 viajes por falla en intermedia superior, rotaciones de cargadero con picos de hasta 75 min y cañerías cercanas tapadas sin destrabar.",
+  "kpis": [
+    {
+      "title": "Viajes Completados Sábado 19/12",
+      "value": "3 viajes",
+      "target": "Meta: 7 viajes / turno",
+      "status": "red",
+      "pct": 43,
+      "note": "Fuerte caída por parada en intermedia superior al 1.er viaje y maniobras de purga sin resultado."
+    },
+    {
+      "title": "Carga / Descarga Base",
+      "value": "35 – 45 min",
+      "target": "Régimen: 35 – 45 min",
+      "status": "green",
+      "pct": 88,
+      "note": "En los tramos estables mantiene promedio base, pero sufre rotaciones cada 2–3 cargas por mugre o falta de carga."
+    },
+    {
+      "title": "Cañerías Piletas Cercanas",
+      "value": "Obstruidas (~1 año)",
+      "target": "Desarme y limpieza",
+      "status": "red",
+      "pct": 20,
+      "note": "Bombeo de agua ineficaz; forzarlo deteriora empaquetaduras, exige la bomba y dispara temperatura de motor."
+    }
+  ],
+  "novedades_tabla": [
+    {
+      "fecha": "19/12/2026",
+      "etapa": "Cargaderos y rotación",
+      "metrica": "Picos hasta 75 min",
+      "objetivo": "35 – 45 min",
+      "status": "red",
+      "obs": "Cambio cada 2–3 cargas por mugre o falta de carga."
+    },
+    {
+      "fecha": "19/12/2026",
+      "etapa": "Intermedia superior",
+      "metrica": "Parada en 1.er viaje",
+      "objetivo": "Sin detenciones",
+      "status": "red",
+      "obs": "Se resolvió provisoriamente con Martín para continuar; coordinar envío preventivo de agua."
+    },
+    {
+      "fecha": "19/12/2026",
+      "etapa": "Cañerías piletas cercanas",
+      "metrica": "Descarga en pileta lejana",
+      "objetivo": "Piletas operativas",
+      "status": "red",
+      "obs": "Obstrucción persistente desde hace ~1 año (último paso con Lesina); evaluar desarme de tramos."
+    }
+  ]
+}
