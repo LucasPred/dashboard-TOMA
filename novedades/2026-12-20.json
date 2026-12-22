@@ -1,0 +1,48 @@
+{
+  "fecha": "2026-12-20",
+  "etiqueta_tab": "Domingo 20/12",
+  "patron": "Laurent",
+  "zona": "Toma Vieja (Km 608 MD)",
+  "material": "Arena fina",
+  "viajes_realizados": 6,
+  "meta_viajes": 7,
+  "combustible_litros_viaje": "58-60 L",
+  "combustible_turno_litros": null,
+  "resumen_jornada": "6 viajes con purgas intercaladas; al cierre del último viaje se abrió la tapa de bomba en intermedia inferior y se detectó rotor muy desgastado.",
+  "kpis": [
+    {
+      "title": "Viajes Completados Domingo 20/12",
+      "value": "6 viajes",
+      "target": "Meta: 7 viajes / turno",
+      "status": "amber",
+      "pct": 86,
+      "note": "Buen volumen pese a bombeos de agua entre viajes para intentar liberar cañerías."
+    },
+    {
+      "title": "Intermedia Inferior (Bomba)",
+      "value": "Tapa abierta + rotor",
+      "target": "Reparación definitiva",
+      "status": "red",
+      "pct": 30,
+      "note": "Pérdida de arena al final del último viaje y desgaste severo del rotor; reparación provisoria de Martín y equipo."
+    }
+  ],
+  "novedades_tabla": [
+    {
+      "fecha": "20/12/2026",
+      "etapa": "Bombeo de agua / cañerías",
+      "metrica": "Purgas entre viajes",
+      "objetivo": "Sin purgas forzadas",
+      "status": "amber",
+      "obs": "Se sostuvo la jornada hasta el cierre, pero persiste el bloqueo de cañerías cercanas."
+    },
+    {
+      "fecha": "20/12/2026",
+      "etapa": "Intermedia inferior",
+      "metrica": "Falla al último viaje",
+      "objetivo": "Estanqueidad y rotor OK",
+      "status": "red",
+      "obs": "Apertura de tapa con pérdida de arena y rotor muy desgastado; trabajo provisorio post-Prefectura."
+    }
+  ]
+}
